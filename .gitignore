@@ -1,0 +1,56 @@
+# Contexto local de Claude Code
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Datasets (van en Drive)
+/datos/
+/data/
+/dataset*/
+/datasets/
+/bielefeld*/
+/RUBIK/
+*.zip
+*.rar
+*.7z
+
+# Pesos y resultados de entrenamiento (van en Drive)
+*.pt
+*.pth
+*.onnx
+*.engine
+/runs/
+/wandb/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Copias automáticas de Blender (el .blend sí se sube)
+*.blend[0-9]*
+
+# LaTeX
+/memoria/**/*.aux
+/memoria/**/*.log
+/memoria/**/*.out
+/memoria/**/*.toc
+/memoria/**/*.lof
+/memoria/**/*.lot
+/memoria/**/*.bbl
+/memoria/**/*.blg
+/memoria/**/*.fls
+/memoria/**/*.fdb_latexmk
+/memoria/**/*.synctex.gz
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
