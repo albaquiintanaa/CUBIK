@@ -47,13 +47,39 @@ python scripts/renombrar_bielefeld.py --carpeta bielefeld_pose --aplicar  # reno
 
 ## Forma de trabajar
 
-1. Cada tarea es un issue del tablero CUBIK: Pendiente · Por hacer · En curso · En revisión · Hecho.
-   Como máximo, dos tareas en curso por persona.
-2. Se trabaja en una rama corta por issue, con el área y el número: `vision/12-calibracion`.
-3. Commits en español con prefijo: `feat:`, `fix:`, `docs:`, `datos:`, `exp:`.
-4. Se abre un pull request pequeño con `Closes #12` y se fusiona con *squash merge*.
-5. Lo revisa la otra persona. Si no contesta en 24 h se puede fusionar, salvo cambios
-   en `cubik/comun/`, que siempre necesitan acuerdo.
+### Ramas
+
+| Rama | Para qué | Cómo se actualiza |
+|---|---|---|
+| `main` | Versiones estables | Solo desde `develop`, al cerrar un hito o para una entrega |
+| `develop` | Trabajo integrado (rama por defecto) | Pull request desde una rama `feature/` |
+| `feature/<número>-<nombre>` | Una tarea, con el número de su issue: `feature/6-calibracion` | Commits directos |
+
+`main` y `develop` están protegidas: solo se cambian mediante pull request.
+
+### Pasos de una tarea
+
+1. Elegir un issue del tablero CUBIK (Pendiente · Por hacer · En curso · En revisión · Hecho)
+   y moverlo a «En curso». Como máximo, dos tareas en curso por persona.
+2. Crear la rama desde `develop` actualizada:
+
+   ```bash
+   git switch develop
+   git pull
+   git switch -c feature/6-calibracion
+   ```
+
+3. Hacer commits en español con prefijo: `feat:`, `fix:`, `docs:`, `datos:`, `exp:`.
+4. Abrir un pull request pequeño hacia `develop` con `Closes #6` en la descripción
+   y mover la tarea a «En revisión».
+5. Lo revisa la otra persona. GitHub no exige su aprobación: si no contesta en 24 h se puede
+   fusionar, salvo cambios en `cubik/comun/`, que siempre necesitan acuerdo.
+6. Fusionar con *squash merge* y borrar la rama.
+
+### Cerrar un hito o preparar una entrega
+
+Abrir un pull request de `develop` a `main` y fusionarlo con *merge commit*, no con *squash*,
+para que las dos ramas conserven el mismo historial.
 
 ## Equipo
 
