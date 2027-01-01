@@ -6,8 +6,8 @@ corrigiéndola si se equivoca.
 
 Trabajo de curso de Visión por Computador (ULPGC, curso 2026/27).
 
-> **Estado:** en desarrollo. De momento están los scripts de preparación de datos;
-> los módulos de `cubik/` aún no están implementados.
+> **Estado:** en desarrollo. De momento están los scripts de preparación de datos y el formato común
+> (`cubik/comun/`); el resto de módulos de `cubik/` aún no están implementados.
 
 ## Cómo funcionará
 
@@ -96,6 +96,17 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
 El segundo comando debe mostrar `True`.
+
+## Formato común
+
+Los módulos comparten el mismo formato para el estado del cubo, los giros y la pose. Está explicado en
+[docs/formato_comun.md](docs/formato_comun.md) e implementado en `cubik/comun/`.
+
+Para pasar las pruebas, con el entorno `cubik` activado:
+
+```powershell
+python -m pytest
+```
 
 ## Datos y pesos
 
