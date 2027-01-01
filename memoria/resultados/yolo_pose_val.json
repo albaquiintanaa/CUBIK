@@ -1,0 +1,41 @@
+{
+  "experimento": "yolo11n_100",
+  "particion": "val",
+  "imagenes": 201,
+  "imgsz": 640,
+  "caja": {
+    "precision": 0.9995,
+    "recall": 1.0,
+    "mAP50": 1.0,
+    "mAP50-95": 0.9977
+  },
+  "puntos": {
+    "precision": 0.9995,
+    "recall": 1.0,
+    "mAP50": 1.0,
+    "mAP50-95": 1.0
+  },
+  "error_puntos_px": {
+    "media": 6.11,
+    "mediana": 5.21,
+    "percentil_95": 13.2,
+    "maximo": 52.87,
+    "media_por_punto": {
+      "top": 7.02,
+      "tr": 7.2,
+      "br": 6.23,
+      "bot": 6.1,
+      "bl": 5.69,
+      "tl": 5.42,
+      "center": 5.1
+    },
+    "imagenes_medidas": 201,
+    "imagenes_sin_prediccion": 1
+  },
+  "ms_por_imagen": {
+    "preprocess": 0.66,
+    "inference": 2.77,
+    "loss": 0.0,
+    "postprocess": 0.22
+  }
+}
