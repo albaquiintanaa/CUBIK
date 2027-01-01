@@ -135,16 +135,18 @@ python scripts/renombrar_bielefeld.py --carpeta bielefeld_pose --aplicar  # reno
    git switch -c feature/6-calibracion
    ```
 
-3. Hacer commits en español con prefijo: `feat:`, `fix:`, `docs:`, `datos:`, `exp:`.
+3. Hacer commits en español con prefijo: `feat:`, `fix:`, `docs:`, `datos:`, `exp:`. Uno por cada
+   paso que tenga sentido por sí solo, y los arreglos aparte.
 4. Abrir un pull request pequeño hacia `develop` con `Closes #6` en la descripción
    y mover la tarea a «En revisión».
 5. Lo revisa la otra persona. GitHub no exige su aprobación: si no contesta en 24 h se puede
    fusionar, salvo cambios en `cubik/comun/`, que siempre necesitan acuerdo.
-6. Fusionar con *squash merge* y borrar la rama.
+6. Fusionar con **Create a merge commit**, para que en `develop` se vean todos los commits de la
+   tarea. GitHub borra la rama al fusionar.
 
 ### Cerrar un hito o preparar una entrega
 
-Abrir un pull request de `develop` a `main` y fusionarlo con *merge commit*, no con *squash*,
+Abrir un pull request de `develop` a `main` y fusionarlo también con **Create a merge commit**,
 para que las dos ramas conserven el mismo historial.
 
 ## Equipo
