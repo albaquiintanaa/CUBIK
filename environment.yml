@@ -1,0 +1,24 @@
+# Entorno de CUBIK (Windows, Python 3.11).
+# Antes de crearlo hay que instalar el SDK de Windows 11 y, después, arreglar OpenCV.
+# Los pasos completos están en el README, apartado "Entorno y puesta en marcha".
+name: cubik
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # Visión
+      - opencv-contrib-python==5.1.0.95  # no opencv-python: choca con el contrib de mediapipe
+      - ultralytics==8.4.254             # YOLO-pose (instala también PyTorch)
+      - mediapipe==1.5.0                 # manos
+      # Solución y gemelo 3D
+      - kociemba==1.2.1                  # se compila al instalar: necesita el SDK de Windows 11
+      - panda3d==1.10.16
+      # Cálculo y resultados
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - matplotlib==3.11.2
+      - pandas==3.1.2
+      # Pruebas
+      - pytest==9.2.0
