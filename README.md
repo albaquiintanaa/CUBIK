@@ -140,11 +140,12 @@ python scripts/renombrar_bielefeld.py --carpeta bielefeld_pose --aplicar  # reno
    y mover la tarea a «En revisión».
 5. Lo revisa la otra persona. GitHub no exige su aprobación: si no contesta en 24 h se puede
    fusionar, salvo cambios en `cubik/comun/`, que siempre necesitan acuerdo.
-6. Fusionar con *squash merge* y borrar la rama.
+6. Fusionar con **Create a merge commit**, para que en `develop` se vean todos los commits de la
+   tarea. GitHub borra la rama al fusionar.
 
 ### Cerrar un hito o preparar una entrega
 
-Abrir un pull request de `develop` a `main` y fusionarlo con *merge commit*, no con *squash*,
+Abrir un pull request de `develop` a `main` y fusionarlo también con **Create a merge commit**,
 para que las dos ramas conserven el mismo historial.
 
 ## Equipo
