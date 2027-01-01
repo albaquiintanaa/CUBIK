@@ -31,11 +31,77 @@ En paralelo: reconocimiento de giros (flujo óptico) y de manos (MediaPipe).
 | `docs/` | Documentación |
 | `memoria/` | Memoria en LaTeX |
 
+## Entorno y puesta en marcha
+
+El entorno se llama **`cubik`** y usa Python **3.11** en Windows de 64 bits. Las librerías y sus
+versiones están en [environment.yml](environment.yml). Hace falta tener instalado Conda.
+
+### 1. Instalar el SDK de Windows 11 (solo la primera vez)
+
+`kociemba` se compila al instalarse y necesita Visual Studio con el SDK de Windows:
+
+1. Abrir **Visual Studio Installer** y pulsar **Modificar**.
+2. En **Componentes individuales**, marcar **SDK de Windows 11 (10.0.28000.2957)** e instalarlo.
+3. Cerrar y volver a abrir VS Code.
+
+### 2. Crear el entorno
+
+Desde la carpeta del repositorio, en Anaconda Prompt o en una terminal con Conda:
+
+```powershell
+conda env create -f environment.yml
+conda activate cubik
+```
+
+Si `kociemba` falla con `Unable to find a compatible Visual Studio installation`, hay que añadir
+la carpeta del instalador de Visual Studio al `PATH` de esa terminal (en PowerShell):
+
+```powershell
+$env:Path += ";${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
+```
+
+Después se repite la instalación. Si el entorno `cubik` ya se había creado a medias, en lugar de
+`create` se usa `conda env update -n cubik -f environment.yml`.
+
+### 3. Dejar un solo OpenCV
+
+`ultralytics` instala `opencv-python`, que choca con el `opencv-contrib-python` que usa `mediapipe`.
+Con el entorno activado, se quita el primero y se reinstala el segundo:
+
+```powershell
+python -m pip uninstall -y opencv-python
+python -m pip install --force-reinstall --no-deps opencv-contrib-python==5.1.0.95
+```
+
+Después, `pip check` avisará de que a `ultralytics` le falta `opencv-python`. Es lo esperado:
+usa el OpenCV del paquete contrib.
+
+### 4. Comprobar la instalación
+
+```powershell
+python -c "import cv2, ultralytics, mediapipe, panda3d, kociemba; print(kociemba.solve('DRLUUBFBRBLURRLRUBLRDDFDLFUFUFFDBRDUBRUFLLFDDBFLUBLRBD'))"
+```
+
+Debe terminar mostrando una lista de giros, sin errores.
+
+### 5. Usar la GPU (opcional)
+
+`environment.yml` instala PyTorch para CPU. Sin GPU todo funciona igual, pero más lento, sobre todo
+al entrenar. Con una GPU NVIDIA y un controlador compatible con CUDA 12.6 o superior
+(se ve al ejecutar `nvidia-smi`), se puede instalar la versión con CUDA:
+
+```powershell
+python -m pip install "torch==2.14.1+cu126" "torchvision==0.29.1+cu126" --index-url https://download.pytorch.org/whl/cu126
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+El segundo comando debe mostrar `True`.
+
 ## Datos y pesos
 
 Los datasets y los pesos entrenados (`.pt`) **no se suben al repositorio**: se guardan en Drive.
 
-Para preparar el dataset de Bielefeld en formato YOLO-pose (requiere `opencv-python`):
+Para preparar el dataset de Bielefeld en formato YOLO-pose, con el entorno `cubik` activado:
 
 ```bash
 python scripts/convertir_bielefeld_yolo_pose.py --origen RUBIK --destino bielefeld_pose

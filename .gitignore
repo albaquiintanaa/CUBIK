@@ -28,6 +28,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ipynb_checkpoints/
+condaenv.*.requirements.txt
 .venv/
 venv/
 .env
