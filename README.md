@@ -111,6 +111,25 @@ python scripts/renombrar_bielefeld.py --carpeta bielefeld_pose --aplicar  # reno
 
 `RUBIK` es la carpeta que contiene `dataset1` a `dataset4`.
 
+## Detector del cubo
+
+Un modelo YOLO-pose localiza el cubo y 7 de sus esquinas. Los pesos entrenados están en Drive y se
+guardan en `runs/pose/yolo11n_100/weights/best.pt`. Con el entorno `cubik` activado:
+
+```powershell
+# Probar con la cámara (S guarda el fotograma, Esc sale)
+python -m cubik.vision.probar_detector
+
+# Probar con una carpeta de imágenes
+python -m cubik.vision.probar_detector --imagenes ../bielefeld_pose/images/val
+
+# Entrenar
+python scripts/entrenar_yolo_pose.py --datos ../bielefeld_pose/data.yaml --nombre yolo11n_100
+```
+
+Las métricas de validación y test están en [memoria/resultados](memoria/resultados), y se calculan con
+`scripts/evaluar_yolo_pose.py`.
+
 ## Forma de trabajar
 
 ### Ramas
